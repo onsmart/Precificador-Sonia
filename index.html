@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SON.IA Precificador v2.2.5 — Onsmart</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style id="tailwind-embedded">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-8{height:2rem}.max-h-\[550px\]{max-height:550px}.max-h-\[85vh\]{max-height:85vh}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-24{width:6rem}.w-4{width:1rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-\[1400px\]{max-width:1400px}.max-w-\[280px\]{max-width:280px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0\.5{padding:.125rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.italic{font-style:italic}.leading-none{line-height:1}.tracking-wider{letter-spacing:.05em}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.last\:border-b-0:last-child{border-bottom-width:0}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-slate-900:focus{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-30:disabled{opacity:.3}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:top-6{top:1.5rem}.lg\:h-fit{height:-moz-fit-content;height:fit-content}.lg\:grid-cols-\[minmax\(0\2c 1fr\)_500px\]{grid-template-columns:minmax(0,1fr) 500px}}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A1628;
+    --ink-soft: #1A2942;
+    --paper: #F7F5F0;
+    --paper-warm: #EFEBE0;
+    --accent: #E85D1F;
+    --accent-soft: rgba(232, 93, 31, 0.08);
+    --slate: #4A5568;
+    --line: #D1CDC3;
+    --muted: #8B8578;
+    --success: #2D7A4F;
+    --warn: #C97B1A;
+    --error: #C43C3C;
+  }
+  html, body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .brand-serif { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+  .price-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .divider { border-color: var(--line); }
+  .tier-btn { transition: all 0.15s ease; position: relative; }
+  .tier-btn:not(.disabled):hover { transform: translateY(-1px); }
+  .tier-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .tier-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+  .accent-dot { background: var(--accent); }
+  .preview-scroll::-webkit-scrollbar { width: 6px; }
+  .preview-scroll::-webkit-scrollbar-track { background: transparent; }
+  .preview-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .promo-badge {
+    position: absolute; top: -8px; right: -6px; background: var(--accent); color: white;
+    font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em;
+  }
+  .field-error { border-color: var(--error) !important; }
+  .field-warn { border-color: var(--warn) !important; }
+  .tier-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .tier-card { min-width: 0; overflow-wrap: anywhere; }
+  .tier-card .price-num { white-space: nowrap; }
+  @media print {
+    body * { visibility: hidden; }
+    #presentation-mode, #presentation-mode * { visibility: visible; }
+    #presentation-mode { position: absolute; left: 0; top: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useMemo, useRef, useEffect } = React;
+
+// ═══════════════════════════════════════════════════════════════════════
+// CATÁLOGO SON.IA v4.1 — franquias em números (não strings)
+// ═══════════════════════════════════════════════════════════════════════
+
+const APP_VERSION = "2.2.5";
+const APP_LAST_UPDATE = "31/07/2026";
+
+const CATALOGO = {
+  communication_receptiva: {
+    nome: "SON.IA Communication",
+    subtitulo: "Receptiva",
+    descricao: "Atendimento inbound multicanal (WhatsApp, chat, voz)",
+    tiers: {
+      essencial: {
+        nome: "Essencial",
+        precoTabela: 490,
+        precoFundadores: 299,
+        setupTabela: 990,
+        franquiaConversas: 300,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "300 conversas/mês",
+        recursos: ["1 canal (WhatsApp OU chat)", "300 conversas/mês", "Verificação dupla LLM", "Dashboard básico"]
+      },
+      pro: {
+        nome: "Pro",
+        precoTabela: 1990,
+        precoFundadores: 1490,
+        setupTabela: 3990,
+        franquiaConversas: 1500,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "1.500 conversas/mês",
+        recursos: ["3 canais integrados", "1.500 conversas/mês", "Analytics avançado", "Integrações CRM", "SLA 24h"]
+      },
+      enterprise: {
+        nome: "Enterprise",
+        precoTabela: 9990,
+        precoFundadores: 8490,
+        setupTabela: 12990,
+        franquiaConversas: 8000,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "8.000 conversas/mês",
+        recursos: ["Canais ilimitados", "8.000 conversas/mês", "Custom AI training", "Suporte dedicado", "SLA 4h"]
+      }
+    }
+  },
+  communication_completa: {
+    nome: "SON.IA Communication",
+    subtitulo: "Completa",
+    descricao: "Atendimento inbound + campanhas outbound (WhatsApp marketing/utility)",
+    tiers: {
+      pro: {
+        nome: "Pro",
+        precoTabela: 2490,
+        precoFundadores: 1890,
+        setupTabela: 3990,
+        franquiaConversas: 1500,
+        franquiaOutbound: 2000,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "1.500 conversas + 2.000 outbound",
+        recursos: ["Todos recursos Receptiva Pro", "2.000 mensagens outbound/mês", "Campanhas WhatsApp", "Templates aprovados"]
+      },
+      performance: {
+        nome: "Performance",
+        precoTabela: 5490,
+        precoFundadores: 4290,
+        setupTabela: 3990,
+        franquiaConversas: 4000,
+        franquiaOutbound: 6000,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "4.000 conversas + 6.000 outbound",
+        recursos: ["Todos recursos Pro", "6.000 mensagens outbound/mês", "A/B testing", "Segmentação avançada"]
+      },
+      enterprise: {
+        nome: "Enterprise",
+        precoTabela: 19990,
+        precoFundadores: 16990,
+        setupTabela: 12990,
+        franquiaConversas: 8000,
+        franquiaOutbound: 10000,
+        franquiaExecucoes: 0,
+        franquiaLeads: 0,
+        franquiaLabel: "8.000 conversas + 10.000 outbound",
+        recursos: ["Todos recursos Performance", "10.000 mensagens outbound/mês", "Automações custom", "White-label opcional"]
+      }
+    }
+  },
+  process_automation: {
+    nome: "SON.IA Process Automation",
+    subtitulo: null,
+    descricao: "Builder visual multi-agente para automação de processos corporativos",
+    tiers: {
+      starter: {
+        nome: "Starter",
+        precoTabela: 590,
+        precoFundadores: 390,
+        setupTabela: 1990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 800,
+        franquiaLeads: 0,
+        franquiaLabel: "800 execuções/mês",
+        recursos: ["800 execuções/mês", "3 seats builder", "Templates prontos", "Integrações básicas"]
+      },
+      pro: {
+        nome: "Pro",
+        precoTabela: 2490,
+        precoFundadores: 1890,
+        setupTabela: 7990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 4000,
+        franquiaLeads: 0,
+        franquiaLabel: "4.000 execuções/mês",
+        recursos: ["4.000 execuções/mês", "10 seats builder", "Workflows customizados", "API REST"]
+      },
+      enterprise: {
+        nome: "Enterprise",
+        precoTabela: 9490,
+        precoFundadores: 8090,
+        setupTabela: 24990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 15000,
+        franquiaLeads: 0,
+        franquiaLabel: "15.000 execuções/mês",
+        recursos: ["15.000 execuções/mês", "30 seats builder", "Agentes customizados", "Suporte dedicado"]
+      }
+    }
+  },
+  sales_addon: {
+    nome: "Módulo Sales",
+    subtitulo: "Prospecção outbound",
+    descricao: "Add-on de Communication Completa. Requer Completa Performance ou Enterprise ativa.",
+    isAddon: true,
+    dependeDe: "communication_completa_performance_ou_enterprise",
+    tiers: {
+      light: {
+        nome: "Sales Light",
+        precoTabela: 1990,
+        precoFundadores: 1290,
+        setupTabela: 7990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 300,
+        franquiaLabel: "300 leads/mês",
+        recursos: ["300 leads/mês", "1 sender LinkedIn", "Cadência Fundamental+Relacional", "Sem voz AI"]
+      },
+      standard: {
+        nome: "Sales Standard",
+        precoTabela: 4990,
+        precoFundadores: 3490,
+        setupTabela: 7990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 1000,
+        franquiaLabel: "1.000 leads/mês",
+        recursos: ["1.000 leads/mês", "3 senders LinkedIn", "Todas cadências", "Voz AI outbound"]
+      },
+      pro: {
+        nome: "Sales Pro",
+        precoTabela: 12990,
+        precoFundadores: 10990,
+        setupTabela: 7990,
+        franquiaConversas: 0,
+        franquiaOutbound: 0,
+        franquiaExecucoes: 0,
+        franquiaLeads: 3000,
+        franquiaLabel: "3.000 leads/mês",
+        recursos: ["3.000 leads/mês", "8 senders LinkedIn", "Voz AI ilimitada", "Prioridade fila"]
+      }
+    }
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════
+// PACOTES DE SUCESSO — Serviços de Implantação (cobrança one-time)
+// ═══════════════════════════════════════════════════════════════════════
+const DESCONTO_CLIENTE_NOVO = 0.15;
+
+const PACOTES_SUCESSO = {
+  inicial: {
+    nome: "Inicial",
+    horas: 4,
+    precoTabela: 1200,
+    recomendadoPara: "Operações simples · 1-5 usuários",
+    recursos: {
+      gerenciamentoProjetos: false,
+      suporteEmailTelefone: true,
+      treinamentoOrientacao: true,
+      configuracao: true,
+      assistenciaImportacao: false,
+      consultoriaLocal: false,
+      personalizacoes: false,
+      desenvolvimentos: false,
+      problemasDesempenho: false
+    }
+  },
+  basico: {
+    nome: "Básico",
+    horas: 25,
+    precoTabela: 6000,
+    recomendadoPara: "Operações simples",
+    recursos: {
+      gerenciamentoProjetos: true,
+      suporteEmailTelefone: true,
+      treinamentoOrientacao: true,
+      configuracao: true,
+      assistenciaImportacao: true,
+      consultoriaLocal: false,
+      personalizacoes: true,
+      desenvolvimentos: false,
+      problemasDesempenho: false
+    }
+  },
+  padrao: {
+    nome: "Padrão",
+    horas: 50,
+    precoTabela: 11700,
+    recomendadoPara: "Agentes avançados · Importação de dados",
+    recursos: {
+      gerenciamentoProjetos: true,
+      suporteEmailTelefone: true,
+      treinamentoOrientacao: true,
+      configuracao: true,
+      assistenciaImportacao: true,
+      consultoriaLocal: true,
+      personalizacoes: true,
+      desenvolvimentos: true,
+      problemasDesempenho: true
+    }
+  },
+  personalizado: {
+    nome: "Personalizado",
+    horas: 100,
+    precoTabela: 21000,
+    recomendadoPara: "Agentes avançados · Importação de dados · Personalizações",
+    recursos: {
+      gerenciamentoProjetos: true,
+      suporteEmailTelefone: true,
+      treinamentoOrientacao: true,
+      configuracao: true,
+      assistenciaImportacao: true,
+      consultoriaLocal: true,
+      personalizacoes: true,
+      desenvolvimentos: true,
+      problemasDesempenho: true
+    }
+  },
+  pro: {
+    nome: "Pro",
+    horas: 200,
+    precoTabela: 42000,
+    recomendadoPara: "Agentes avançados · Importação de dados · Personalizações",
+    recursos: {
+      gerenciamentoProjetos: true,
+      suporteEmailTelefone: true,
+      treinamentoOrientacao: true,
+      configuracao: true,
+      assistenciaImportacao: true,
+      consultoriaLocal: true,
+      personalizacoes: true,
+      desenvolvimentos: true,
+      problemasDesempenho: true
+    }
+  }
+};
+
+const RECURSOS_LABELS = {
+  gerenciamentoProjetos: "Gerenciamento de projetos",
+  suporteEmailTelefone: "Suporte por e-mail + telefone",
+  treinamentoOrientacao: "Treinamento e orientação",
+  configuracao: "Configuração",
+  assistenciaImportacao: "Assistência a importação de dados",
+  consultoriaLocal: "Consultoria no local",
+  personalizacoes: "Personalizações (formulários, relatórios, fluxos)",
+  desenvolvimentos: "Desenvolvimentos",
+  problemasDesempenho: "Problemas de desempenho"
+};
+
+// Overage baseado em COGS + margem 30% (Decisão 1 = Opção A)
+const OVERAGE = {
+  conversa: 0.50,      // R$/conversa extra (Receptiva ou Completa)
+  outbound_msg: 0.60,  // R$/mensagem outbound extra
+  execucao: 0.25,      // R$/execução Process extra
+  lead: 12.00          // R$/lead extra
+};
+
+// Descontos e datas
+const DESCONTO_ANUAL = 0.17;
+const DESCONTO_BUNDLE_2 = 0.10;
+const CAMPANHA_INICIO = new Date("2026-09-10T00:00:00-03:00");
+const CAMPANHA_FIM = new Date("2026-12-09T23:59:59-03:00");
+
+// ═══════════════════════════════════════════════════════════════════════
+// UTILITÁRIOS
+// ═══════════════════════════════════════════════════════════════════════
+
+function formatBRL(val) {
+  if (val == null || isNaN(val)) return "R$ 0";
+  return "R$ " + Math.round(val).toLocaleString("pt-BR");
+}
+
+function formatBRLDec(val) {
+  if (val == null || isNaN(val)) return "R$ 0,00";
+  return "R$ " + val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatNum(val) {
+  if (val == null || isNaN(val)) return "0";
+  return val.toLocaleString("pt-BR");
+}
+
+// Status da campanha (Decisão 4 = Opção A)
+function statusCampanha() {
+  const hoje = new Date();
+  if (hoje < CAMPANHA_INICIO) {
+    const dias = Math.ceil((CAMPANHA_INICIO - hoje) / (1000 * 60 * 60 * 24));
+    return { status: "antes", dias, ativo: false, label: `Começa em ${dias} dias` };
+  }
+  if (hoje > CAMPANHA_FIM) {
+    return { status: "depois", ativo: false, label: "Encerrada em 09/12/2026" };
+  }
+  const diasRestantes = Math.ceil((CAMPANHA_FIM - hoje) / (1000 * 60 * 60 * 24));
+  return { status: "ativa", diasRestantes, ativo: true, label: `Ativa · ${diasRestantes} dias restantes` };
+}
+
+// Validação de CNPJ (algoritmo real)
+function validarCNPJ(cnpj) {
+  if (!cnpj) return { valido: false, motivo: "vazio" };
+  const digitos = cnpj.replace(/\D/g, '');
+  if (digitos.length !== 14) return { valido: false, motivo: "tamanho" };
+  if (/^(\d)\1{13}$/.test(digitos)) return { valido: false, motivo: "invalido" };
+
+  const calcDV = (base, pesos) => {
+    let soma = 0;
+    for (let i = 0; i < base.length; i++) soma += parseInt(base[i]) * pesos[i];
+    const resto = soma % 11;
+    return resto < 2 ? 0 : 11 - resto;
+  };
+
+  const dv1 = calcDV(digitos.substring(0, 12), [5,4,3,2,9,8,7,6,5,4,3,2]);
+  const dv2 = calcDV(digitos.substring(0, 13), [6,5,4,3,2,9,8,7,6,5,4,3,2]);
+
+  if (dv1 !== parseInt(digitos[12]) || dv2 !== parseInt(digitos[13])) {
+    return { valido: false, motivo: "digito" };
+  }
+  return { valido: true };
+}
+
+function formatarCNPJ(cnpj) {
+  const d = cnpj.replace(/\D/g, '').slice(0, 14);
+  if (d.length < 3) return d;
+  if (d.length < 6) return `${d.slice(0,2)}.${d.slice(2)}`;
+  if (d.length < 9) return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5)}`;
+  if (d.length < 13) return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8)}`;
+  return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}`;
+}
+
+function validarEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// LocalStorage helpers (persistência)
+const STORAGE_KEY = "sonia-precificador-v2";
+
+// Gera ID único de proposta com timestamp + aleatoriedade suficiente para evitar colisão
+// entre vendedores gerando simultaneamente. Persiste até o vendedor limpar a proposta.
+function gerarPropostaId() {
+  const year = new Date().getFullYear();
+  const ts = Date.now().toString(36).toUpperCase(); // Base36 é mais compacto e legível
+  const rand = Math.floor(Math.random() * 46656).toString(36).toUpperCase().padStart(3, '0'); // 3 chars aleatórios
+  return `SON-${year}-${ts.slice(-5)}${rand}`;
+}
+
+function saveToStorage(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch (e) {
+    console.warn("LocalStorage indisponível", e);
+    return false;
+  }
+}
+
+// Validação de sanidade: descarta keys que não existem mais no catálogo atual
+// Isso protege contra crash quando o catálogo é atualizado e o storage antigo
+// contém referências a tiers/pacotes que foram removidos ou renomeados.
+function sanitizeSelecao(selecaoBruta) {
+  const linhasValidas = ["communication_receptiva", "communication_completa", "process_automation", "sales_addon"];
+  const resultado = {
+    communication_receptiva: null,
+    communication_completa: null,
+    process_automation: null,
+    sales_addon: null
+  };
+  if (!selecaoBruta || typeof selecaoBruta !== "object") return resultado;
+
+  linhasValidas.forEach(linha => {
+    const tierKey = selecaoBruta[linha];
+    if (tierKey && CATALOGO[linha] && CATALOGO[linha].tiers[tierKey]) {
+      resultado[linha] = tierKey;
+    }
+  });
+
+  // Reforçar exclusividade Receptiva vs Completa
+  if (resultado.communication_receptiva && resultado.communication_completa) {
+    resultado.communication_completa = null;
+  }
+
+  // Reforçar regra Sales: só habilita com Completa Performance ou Enterprise
+  if (resultado.sales_addon) {
+    const completa = resultado.communication_completa;
+    if (completa !== "performance" && completa !== "enterprise") {
+      resultado.sales_addon = null;
+    }
+  }
+
+  return resultado;
+}
+
+function sanitizePacote(pacoteKey) {
+  if (!pacoteKey) return null;
+  return PACOTES_SUCESSO[pacoteKey] ? pacoteKey : null;
+}
+
+function sanitizeOverage(over) {
+  const clean = { conversas_extras: 0, outbound_extras: 0, execucoes_extras: 0, leads_extras: 0 };
+  if (!over || typeof over !== "object") return clean;
+  ["conversas_extras", "outbound_extras", "execucoes_extras", "leads_extras"].forEach(k => {
+    const v = over[k];
+    clean[k] = typeof v === "number" && v >= 0 && isFinite(v) ? Math.floor(v) : 0;
+  });
+  return clean;
+}
+
+function sanitizeVendedor(v) {
+  if (!v || typeof v !== "object") return { nome: "", email: "" };
+  return {
+    nome: typeof v.nome === "string" ? v.nome : "",
+    email: typeof v.email === "string" ? v.email : ""
+  };
+}
+
+function sanitizeCliente(c) {
+  if (!c || typeof c !== "object") return { empresa: "", contato: "", email: "", cnpj: "" };
+  return {
+    empresa: typeof c.empresa === "string" ? c.empresa : "",
+    contato: typeof c.contato === "string" ? c.contato : "",
+    email: typeof c.email === "string" ? c.email : "",
+    cnpj: typeof c.cnpj === "string" ? c.cnpj : ""
+  };
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+
+    // Descartar storage de versões incompatíveis (se salvamos a versão)
+    // Isto abre caminho para invalidação futura via version bump
+    const version = parsed._version || null;
+    const compatible = !version || version === APP_VERSION || version.startsWith("2.");
+    if (!compatible) {
+      console.warn("Storage de versão incompatível descartado:", version);
+      return null;
+    }
+
+    return {
+      vendedor: sanitizeVendedor(parsed.vendedor),
+      cliente: sanitizeCliente(parsed.cliente),
+      selecao: sanitizeSelecao(parsed.selecao),
+      modalidade: parsed.modalidade === "mensal" || parsed.modalidade === "anual" ? parsed.modalidade : "anual",
+      aplicarFundadores: typeof parsed.aplicarFundadores === "boolean" ? parsed.aplicarFundadores : true,
+      overageSimulacao: sanitizeOverage(parsed.overageSimulacao),
+      pacoteSucesso: sanitizePacote(parsed.pacoteSucesso),
+      clienteNovo: typeof parsed.clienteNovo === "boolean" ? parsed.clienteNovo : true,
+      propostaId: typeof parsed.propostaId === "string" ? parsed.propostaId : null
+    };
+  } catch (e) {
+    console.warn("Erro ao carregar storage, começando limpo:", e);
+    return null;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// COMPONENTE PRINCIPAL
+// ═══════════════════════════════════════════════════════════════════════
+
+function App() {
+  const stored = loadFromStorage();
+
+  const [vendedor, setVendedor] = useState(stored?.vendedor || { nome: "", email: "" });
+  const [cliente, setCliente] = useState(stored?.cliente || { empresa: "", contato: "", email: "", cnpj: "" });
+  const [selecao, setSelecao] = useState(stored?.selecao || {
+    communication_receptiva: null,
+    communication_completa: null,
+    process_automation: null,
+    sales_addon: null
+  });
+  const [modalidade, setModalidade] = useState(stored?.modalidade || "anual");
+  const [aplicarFundadores, setAplicarFundadores] = useState(stored?.aplicarFundadores ?? true);
+  const [overageSimulacao, setOverageSimulacao] = useState(stored?.overageSimulacao || {
+    conversas_extras: 0,
+    outbound_extras: 0,
+    execucoes_extras: 0,
+    leads_extras: 0
+  });
+  const [modoApresentacao, setModoApresentacao] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [erroSelecao, setErroSelecao] = useState(null);
+  const [pacoteSucesso, setPacoteSucesso] = useState(stored?.pacoteSucesso || null);
+  const [clienteNovo, setClienteNovo] = useState(stored?.clienteNovo ?? true);
+  const [propostaId, setPropostaId] = useState(stored?.propostaId || gerarPropostaId());
+  const [storageOk, setStorageOk] = useState(true);
+
+  const campanha = statusCampanha();
+
+  // Auto-salvar tudo no localStorage (com feedback de falha)
+  useEffect(() => {
+    const ok = saveToStorage({
+      vendedor, cliente, selecao, modalidade, aplicarFundadores,
+      overageSimulacao, pacoteSucesso, clienteNovo, propostaId,
+      _version: APP_VERSION
+    });
+    setStorageOk(ok);
+  }, [vendedor, cliente, selecao, modalidade, aplicarFundadores, overageSimulacao, pacoteSucesso, clienteNovo, propostaId]);
+
+  // Se campanha não está ativa, força Fundadores off
+  useEffect(() => {
+    if (!campanha.ativo && aplicarFundadores) {
+      setAplicarFundadores(false);
+    }
+  }, [campanha.ativo]);
+
+  // Fundadores requer contrato anual (regra comercial)
+  // Se vendedor liga Fundadores estando em mensal, força anual e avisa
+  useEffect(() => {
+    if (aplicarFundadores && modalidade === "mensal") {
+      setModalidade("anual");
+    }
+  }, [aplicarFundadores]);
+
+  // Limpar overage de categorias que perderam franquia
+  // (evita valor fantasma quando vendedor remove linha de produto)
+  useEffect(() => {
+    const franquias = {
+      conversas: (selecao.communication_receptiva && CATALOGO.communication_receptiva.tiers[selecao.communication_receptiva]?.franquiaConversas) || 0,
+      outbound: (selecao.communication_completa && CATALOGO.communication_completa.tiers[selecao.communication_completa]?.franquiaOutbound) || 0,
+      execucoes: (selecao.process_automation && CATALOGO.process_automation.tiers[selecao.process_automation]?.franquiaExecucoes) || 0,
+      leads: (selecao.sales_addon && CATALOGO.sales_addon.tiers[selecao.sales_addon]?.franquiaLeads) || 0
+    };
+    // Considera também conversas da Completa
+    const conversasCompleta = (selecao.communication_completa && CATALOGO.communication_completa.tiers[selecao.communication_completa]?.franquiaConversas) || 0;
+    franquias.conversas = franquias.conversas + conversasCompleta;
+
+    const precisaAtualizar =
+      (franquias.conversas === 0 && overageSimulacao.conversas_extras !== 0) ||
+      (franquias.outbound === 0 && overageSimulacao.outbound_extras !== 0) ||
+      (franquias.execucoes === 0 && overageSimulacao.execucoes_extras !== 0) ||
+      (franquias.leads === 0 && overageSimulacao.leads_extras !== 0);
+
+    if (precisaAtualizar) {
+      setOverageSimulacao({
+        conversas_extras: franquias.conversas > 0 ? overageSimulacao.conversas_extras : 0,
+        outbound_extras: franquias.outbound > 0 ? overageSimulacao.outbound_extras : 0,
+        execucoes_extras: franquias.execucoes > 0 ? overageSimulacao.execucoes_extras : 0,
+        leads_extras: franquias.leads > 0 ? overageSimulacao.leads_extras : 0
+      });
+    }
+  }, [selecao]);
+
+  // Verificar se tem Communication Completa Performance ou Enterprise (habilita Sales)
+  const salesHabilitado = useMemo(() => {
+    return selecao.communication_completa === "performance" ||
+           selecao.communication_completa === "enterprise";
+  }, [selecao.communication_completa]);
+
+  // Handler de seleção com regras rígidas
+  function selecionarLinha(linha, tier) {
+    setErroSelecao(null);
+    const nova = { ...selecao };
+
+    // Receptiva e Completa são mutuamente exclusivas
+    if (linha === "communication_receptiva" && tier !== null) {
+      nova.communication_completa = null;
+    }
+    if (linha === "communication_completa" && tier !== null) {
+      nova.communication_receptiva = null;
+    }
+
+    // Sales requer Communication Completa Performance ou Enterprise (bloqueio rígido)
+    if (linha === "sales_addon" && tier !== null) {
+      const habilita = nova.communication_completa === "performance" ||
+                       nova.communication_completa === "enterprise";
+      if (!habilita) {
+        setErroSelecao("Módulo Sales requer Communication Completa Performance ou Enterprise. Selecione Completa Performance ou Enterprise antes.");
+        return;
+      }
+    }
+
+    // Se cliente tinha Sales e mudou Completa para tier que não habilita, remove Sales
+    if (linha === "communication_completa" && nova.sales_addon) {
+      if (tier !== "performance" && tier !== "enterprise") {
+        nova.sales_addon = null;
+        setErroSelecao("Módulo Sales foi removido: requer Communication Completa Performance ou Enterprise.");
+      }
+    }
+
+    // Se cliente selecionou Receptiva (que zera Completa) e tinha Sales, remove Sales
+    if (linha === "communication_receptiva" && tier !== null && nova.sales_addon) {
+      nova.sales_addon = null;
+      setErroSelecao("Módulo Sales foi removido: requer Communication Completa (Receptiva não habilita Sales).");
+    }
+
+    nova[linha] = tier;
+    setSelecao(nova);
+  }
+
+  // ═══ CÁLCULO PRINCIPAL DA PROPOSTA ═══
+  const proposta = useMemo(() => {
+    const linhas = [];
+    const dentroCampanha = campanha.ativo && aplicarFundadores;
+
+    Object.keys(selecao).forEach(linhaKey => {
+      const tierKey = selecao[linhaKey];
+      if (!tierKey) return;
+
+      const linha = CATALOGO[linhaKey];
+      const tier = linha.tiers[tierKey];
+
+      linhas.push({
+        linhaKey,
+        tierKey,
+        nome: linha.nome,
+        subtitulo: linha.subtitulo,
+        tierNome: tier.nome,
+        precoTabela: tier.precoTabela,
+        precoFundadores: tier.precoFundadores,
+        setupTabela: tier.setupTabela,
+        franquiaLabel: tier.franquiaLabel,
+        franquiaConversas: tier.franquiaConversas,
+        franquiaOutbound: tier.franquiaOutbound,
+        franquiaExecucoes: tier.franquiaExecucoes,
+        franquiaLeads: tier.franquiaLeads,
+        recursos: tier.recursos,
+        isAddon: linha.isAddon || false
+      });
+    });
+
+    // Bundle: 2+ standalone (Decisão 2 = Opção A durante campanha, Opção C após)
+    const linhasStandalone = linhas.filter(l => !l.isAddon);
+    const temBundle = linhasStandalone.length >= 2;
+
+    let subtotalMensalComDescontos = 0;
+    let subtotalSetup = 0;
+
+    linhas.forEach(l => {
+      subtotalSetup += l.setupTabela;
+
+      let precoFinal = l.precoTabela;
+      let descontoAplicado = "Nenhum";
+      let valorDesconto = 0;
+
+      const descFundValor = l.precoTabela - l.precoFundadores;
+      let descBundleValor = 0;
+      if (temBundle && !l.isAddon) {
+        descBundleValor = l.precoTabela * DESCONTO_BUNDLE_2;
+      }
+
+      if (dentroCampanha) {
+        // Durante campanha: aplica o maior (Fundadores geralmente vence)
+        if (descFundValor >= descBundleValor) {
+          precoFinal = l.precoFundadores;
+          descontoAplicado = "Fundadores";
+          valorDesconto = descFundValor;
+        } else if (temBundle && !l.isAddon) {
+          precoFinal = l.precoTabela - descBundleValor;
+          descontoAplicado = "Bundle";
+          valorDesconto = descBundleValor;
+        }
+      } else {
+        // Fora da campanha: Bundle é exclusivo (Opção C)
+        if (temBundle && !l.isAddon) {
+          precoFinal = l.precoTabela - descBundleValor;
+          descontoAplicado = "Bundle";
+          valorDesconto = descBundleValor;
+        }
+      }
+
+      l.precoFinal = precoFinal;
+      l.descontoAplicado = descontoAplicado;
+      l.valorDesconto = valorDesconto;
+      subtotalMensalComDescontos += precoFinal;
+    });
+
+    const descontoAnualValor = modalidade === "anual" ? subtotalMensalComDescontos * DESCONTO_ANUAL : 0;
+    const mensalidadeFinal = subtotalMensalComDescontos - descontoAnualValor;
+
+    // Calcular franquias totais para simulador de overage
+    const franquiasTotais = {
+      conversas: linhas.reduce((sum, l) => sum + l.franquiaConversas, 0),
+      outbound: linhas.reduce((sum, l) => sum + l.franquiaOutbound, 0),
+      execucoes: linhas.reduce((sum, l) => sum + l.franquiaExecucoes, 0),
+      leads: linhas.reduce((sum, l) => sum + l.franquiaLeads, 0)
+    };
+
+    // Overage: só soma categorias que têm franquia contratada
+    // (evita valor residual de estado antigo quando linha foi removida)
+    const overageValor =
+      (franquiasTotais.conversas > 0 ? overageSimulacao.conversas_extras * OVERAGE.conversa : 0) +
+      (franquiasTotais.outbound > 0 ? overageSimulacao.outbound_extras * OVERAGE.outbound_msg : 0) +
+      (franquiasTotais.execucoes > 0 ? overageSimulacao.execucoes_extras * OVERAGE.execucao : 0) +
+      (franquiasTotais.leads > 0 ? overageSimulacao.leads_extras * OVERAGE.lead : 0);
+
+    // Pacote de Sucesso (one-time, com desconto 15% se cliente novo)
+    let pacoteInfo = null;
+    if (pacoteSucesso && PACOTES_SUCESSO[pacoteSucesso]) {
+      const p = PACOTES_SUCESSO[pacoteSucesso];
+      const descontoValor = clienteNovo ? p.precoTabela * DESCONTO_CLIENTE_NOVO : 0;
+      const precoFinal = p.precoTabela - descontoValor;
+      pacoteInfo = {
+        key: pacoteSucesso,
+        nome: p.nome,
+        horas: p.horas,
+        precoTabela: p.precoTabela,
+        precoFinal,
+        descontoValor,
+        clienteNovo,
+        recomendadoPara: p.recomendadoPara,
+        recursos: p.recursos
+      };
+    }
+    const pacoteValor = pacoteInfo ? pacoteInfo.precoFinal : 0;
+
+    // Investimento base (contratual): setup + 12x mensal + pacote (one-time)
+    const investimentoAno1Base = subtotalSetup + (mensalidadeFinal * 12) + pacoteValor;
+
+    // Investimento estimado (com overage projetado 12x): apenas referência
+    const investimentoAno1ComOverage = investimentoAno1Base + (overageValor * 12);
+
+    return {
+      linhas,
+      temBundle,
+      dentroCampanha,
+      subtotalMensalComDescontos,
+      descontoAnualValor,
+      mensalidadeFinal,
+      subtotalSetup,
+      overageValor,
+      pacoteInfo,
+      pacoteValor,
+      investimentoAno1Base,
+      investimentoAno1ComOverage,
+      franquiasTotais,
+      modalidade
+    };
+  }, [selecao, modalidade, aplicarFundadores, overageSimulacao, campanha.ativo, pacoteSucesso, clienteNovo]);
+
+  // Comparativo com/sem Fundadores (só se campanha ativa)
+  const comparativo = useMemo(() => {
+    if (!proposta.dentroCampanha) return null;
+
+    let mensalSemFund = 0;
+    proposta.linhas.forEach(l => {
+      let preco = l.precoTabela;
+      if (proposta.temBundle && !l.isAddon) {
+        preco = l.precoTabela * (1 - DESCONTO_BUNDLE_2);
+      }
+      mensalSemFund += preco;
+    });
+    if (modalidade === "anual") {
+      mensalSemFund = mensalSemFund * (1 - DESCONTO_ANUAL);
+    }
+    // Comparativo mantém o Pacote de Sucesso (não muda com/sem Fundadores) para consistência
+    const anoSemFund = proposta.subtotalSetup + (mensalSemFund * 12) + proposta.pacoteValor;
+    return {
+      semFundadoresMensal: mensalSemFund,
+      semFundadoresAno1: anoSemFund,
+      economia12m: anoSemFund - proposta.investimentoAno1Base
+    };
+  }, [proposta, modalidade]);
+
+  // Validações de campos
+  const validacoes = useMemo(() => {
+    const cnpjCheck = cliente.cnpj ? validarCNPJ(cliente.cnpj) : { valido: false, motivo: "vazio" };
+    const emailValido = cliente.email ? validarEmail(cliente.email) : true;
+    return {
+      cnpjValido: cnpjCheck.valido,
+      cnpjMotivo: cnpjCheck.motivo,
+      emailValido,
+      vendedorNomeValido: vendedor.nome.trim().length >= 3,
+      clienteEmpresaValida: cliente.empresa.trim().length >= 2,
+      clienteContatoValido: cliente.contato.trim().length >= 3
+    };
+  }, [cliente, vendedor]);
+
+  const podeGerarPDF = useMemo(() => {
+    return (proposta.linhas.length > 0 || proposta.pacoteInfo) &&
+           validacoes.vendedorNomeValido &&
+           validacoes.clienteEmpresaValida &&
+           validacoes.clienteContatoValido;
+  }, [proposta.linhas.length, proposta.pacoteInfo, validacoes]);
+
+  // ═══ GERAR PDF ═══
+  function gerarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const pageW = 210;
+    const pageH = 297;
+    let y = 20;
+
+    // Cabeçalho institucional
+    doc.setFillColor(10, 22, 40);
+    doc.rect(0, 0, pageW, 32, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.text('SON.IA', 15, 18);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text('Proposta Comercial', 15, 24);
+    doc.setFontSize(8);
+    doc.text('Onsmart.AI', 15, 28);
+
+    // Bloco de metadados (propostaId vem do state, persistido)
+    doc.setFontSize(9);
+    doc.text(`Proposta: ${propostaId}`, pageW - 15, 15, { align: 'right' });
+    doc.text(`Data: ${new Date().toLocaleDateString('pt-BR')}`, pageW - 15, 20, { align: 'right' });
+    doc.text(`Vendedor: ${vendedor.nome}`, pageW - 15, 25, { align: 'right' });
+    if (vendedor.email) doc.text(vendedor.email, pageW - 15, 29, { align: 'right' });
+
+    y = 42;
+    doc.setTextColor(10, 22, 40);
+
+    // Cliente
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text('CLIENTE', 15, y);
+    y += 5;
+    doc.setDrawColor(209, 205, 195);
+    doc.setLineWidth(0.2);
+    doc.line(15, y, pageW - 15, y);
+    y += 5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text(`Empresa: ${cliente.empresa}`, 15, y); y += 5;
+    if (cliente.cnpj) { doc.text(`CNPJ: ${formatarCNPJ(cliente.cnpj)}`, 15, y); y += 5; }
+    doc.text(`Contato: ${cliente.contato}`, 15, y); y += 5;
+    if (cliente.email) { doc.text(`Email: ${cliente.email}`, 15, y); y += 5; }
+    y += 3;
+
+    // Selo Fundadores
+    if (proposta.dentroCampanha) {
+      doc.setFillColor(232, 93, 31);
+      doc.roundedRect(15, y, 95, 9, 1, 1, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('CAMPANHA FUNDADORES SON.IA APLICADA', 62, y + 6, { align: 'center' });
+      y += 13;
+      doc.setTextColor(10, 22, 40);
+    }
+
+    // Escopo
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text('ESCOPO DA PROPOSTA', 15, y);
+    y += 5;
+    doc.line(15, y, pageW - 15, y);
+    y += 6;
+
+    proposta.linhas.forEach((l, idx) => {
+      if (y > 260) { doc.addPage(); y = 20; }
+
+      const nomeCompleto = l.subtitulo ? `${l.nome} — ${l.subtitulo}` : l.nome;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text(`${nomeCompleto} · ${l.tierNome}`, 15, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.text(formatBRL(l.precoFinal) + '/mês', pageW - 15, y, { align: 'right' });
+      y += 5;
+
+      doc.setFontSize(8);
+      doc.setTextColor(139, 133, 120);
+      doc.text(`Franquia: ${l.franquiaLabel}`, 15, y);
+      y += 4;
+
+      if (l.descontoAplicado !== "Nenhum") {
+        doc.setTextColor(232, 93, 31);
+        doc.setFont('helvetica', 'italic');
+        doc.text(`Desconto ${l.descontoAplicado}: -${formatBRL(l.valorDesconto)} (preço de tabela: ${formatBRL(l.precoTabela)})`, 15, y);
+        doc.setFont('helvetica', 'normal');
+        y += 4;
+      }
+
+      doc.setTextColor(10, 22, 40);
+      doc.setFontSize(9);
+      l.recursos.slice(0, 4).forEach(r => {
+        doc.text(`• ${r}`, 18, y);
+        y += 4;
+      });
+      y += 3;
+    });
+
+    // Serviços de Implantação (Pacote de Sucesso) - antes do Resumo Financeiro
+    if (proposta.pacoteInfo) {
+      if (y > 240) { doc.addPage(); y = 20; }
+      y += 3;
+      doc.line(15, y, pageW - 15, y);
+      y += 6;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('SERVIÇOS DE IMPLANTAÇÃO', 15, y);
+      y += 6;
+
+      const p = proposta.pacoteInfo;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text(`Pacote de Sucesso ${p.nome} · ${p.horas}h`, 15, y);
+      doc.setFont('helvetica', 'normal');
+      doc.text(formatBRL(p.precoFinal), pageW - 15, y, { align: 'right' });
+      y += 5;
+
+      doc.setFontSize(8);
+      doc.setTextColor(139, 133, 120);
+      doc.text(`Recomendado: ${p.recomendadoPara}`, 15, y);
+      y += 4;
+
+      if (p.descontoValor > 0) {
+        doc.setTextColor(232, 93, 31);
+        doc.setFont('helvetica', 'italic');
+        doc.text(`Desconto Novos Clientes: -${formatBRL(p.descontoValor)} (preço de tabela: ${formatBRL(p.precoTabela)})`, 15, y);
+        doc.setFont('helvetica', 'normal');
+        y += 4;
+      }
+
+      doc.setTextColor(10, 22, 40);
+      doc.setFontSize(9);
+      doc.text('Recursos inclusos:', 15, y);
+      y += 4;
+      Object.entries(p.recursos).forEach(([k, v]) => {
+        if (v) {
+          doc.text(`• ${RECURSOS_LABELS[k]}`, 18, y);
+          y += 4;
+        }
+      });
+      doc.setFontSize(8);
+      doc.setTextColor(139, 133, 120);
+      doc.text('Cobrança única · Pagamento imediato', 15, y);
+      doc.setTextColor(10, 22, 40);
+      y += 5;
+    }
+
+    // Resumo financeiro
+    if (y > 220) { doc.addPage(); y = 20; }
+    y += 3;
+    doc.line(15, y, pageW - 15, y);
+    y += 8;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text('RESUMO FINANCEIRO', 15, y);
+    y += 8;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text(`Mensalidade (${proposta.modalidade}):`, 15, y);
+    doc.text(formatBRL(proposta.mensalidadeFinal), pageW - 15, y, { align: 'right' });
+    y += 5;
+
+    if (proposta.modalidade === "anual") {
+      doc.setFontSize(8);
+      doc.setTextColor(139, 133, 120);
+      doc.text(`Inclui 17% de desconto por pagamento anual (economia mensal: ${formatBRL(proposta.descontoAnualValor)})`, 15, y);
+      doc.setTextColor(10, 22, 40);
+      doc.setFontSize(10);
+      y += 5;
+    }
+
+    doc.text('Setup Fee (único):', 15, y);
+    doc.text(formatBRL(proposta.subtotalSetup), pageW - 15, y, { align: 'right' });
+    y += 5;
+
+    if (proposta.pacoteInfo) {
+      doc.text('Pacote de Sucesso (pagamento imediato):', 15, y);
+      doc.text(formatBRL(proposta.pacoteValor), pageW - 15, y, { align: 'right' });
+      y += 5;
+    }
+    y += 2;
+
+    doc.setLineWidth(0.5);
+    doc.setDrawColor(10, 22, 40);
+    doc.line(15, y, pageW - 15, y);
+    y += 7;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text('INVESTIMENTO PRIMEIRO ANO:', 15, y);
+    doc.setTextColor(232, 93, 31);
+    doc.text(formatBRL(proposta.investimentoAno1Base), pageW - 15, y, { align: 'right' });
+    y += 6;
+
+    // Cenário com overage (só se overage > 0)
+    if (proposta.overageValor > 0) {
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'italic');
+      doc.setTextColor(139, 133, 120);
+      doc.text('Cenário estimado com overage projetado (12x):', 15, y);
+      doc.text(formatBRL(proposta.investimentoAno1ComOverage), pageW - 15, y, { align: 'right' });
+      y += 5;
+      doc.text('Overage é variável e depende de uso real. Não é valor contratual.', 15, y);
+      y += 5;
+    }
+    y += 4;
+
+    doc.setTextColor(10, 22, 40);
+
+    if (proposta.dentroCampanha && comparativo && comparativo.economia12m > 0) {
+      doc.setFillColor(247, 245, 240);
+      doc.roundedRect(15, y, pageW - 30, 18, 1, 1, 'F');
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(9);
+      doc.text('Sem a Campanha Fundadores este investimento seria:', 20, y + 6);
+      doc.setFont('helvetica', 'normal');
+      doc.text(formatBRL(comparativo.semFundadoresAno1), pageW - 20, y + 6, { align: 'right' });
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(45, 122, 79);
+      doc.text('Economia total nesta proposta:', 20, y + 13);
+      doc.text(formatBRL(comparativo.economia12m), pageW - 20, y + 13, { align: 'right' });
+      y += 22;
+      doc.setTextColor(10, 22, 40);
+    }
+
+    // Overage estimado (se houver)
+    if (proposta.overageValor > 0) {
+      if (y > 250) { doc.addPage(); y = 20; }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('SIMULAÇÃO DE OVERAGE (estimativa)', 15, y);
+      y += 5;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(74, 85, 104);
+      if (overageSimulacao.conversas_extras > 0)
+        doc.text(`${overageSimulacao.conversas_extras} conversas extras × ${formatBRLDec(OVERAGE.conversa)} = ${formatBRL(overageSimulacao.conversas_extras * OVERAGE.conversa)}`, 15, y), y += 4;
+      if (overageSimulacao.outbound_extras > 0)
+        doc.text(`${overageSimulacao.outbound_extras} outbound extras × ${formatBRLDec(OVERAGE.outbound_msg)} = ${formatBRL(overageSimulacao.outbound_extras * OVERAGE.outbound_msg)}`, 15, y), y += 4;
+      if (overageSimulacao.execucoes_extras > 0)
+        doc.text(`${overageSimulacao.execucoes_extras} execuções extras × ${formatBRLDec(OVERAGE.execucao)} = ${formatBRL(overageSimulacao.execucoes_extras * OVERAGE.execucao)}`, 15, y), y += 4;
+      if (overageSimulacao.leads_extras > 0)
+        doc.text(`${overageSimulacao.leads_extras} leads extras × ${formatBRLDec(OVERAGE.lead)} = ${formatBRL(overageSimulacao.leads_extras * OVERAGE.lead)}`, 15, y), y += 4;
+      doc.setTextColor(10, 22, 40);
+      y += 3;
+    }
+
+    // Condições comerciais operacionais
+    if (y > 240) { doc.addPage(); y = 20; }
+    y += 5;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text('CONDIÇÕES COMERCIAIS', 15, y);
+    y += 5;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(74, 85, 104);
+
+    const condicoes = [
+      'Proposta válida por 30 dias a partir da data de emissão.',
+      proposta.modalidade === "anual"
+        ? 'Pagamento antecipado da anuidade. Vigência de 12 meses.'
+        : 'Cobrança mensal recorrente. Cancelamento com aviso prévio de 30 dias.',
+      'Setup Fee cobrado no início do contrato, sem incidência de descontos.',
+      'Consumo excedente à franquia contratada é cobrado via overage (tarifas na proposta).',
+      'Preços expressos em Reais (BRL). Reajuste anual pelo IPCA acumulado.',
+      'Cliente pode fazer upgrade de tier a qualquer momento (pro-rata aplicado).'
+    ];
+
+    if (proposta.pacoteInfo) {
+      condicoes.push('Pacote de Sucesso: cobrança única com pagamento imediato após assinatura do contrato.');
+    }
+
+    if (proposta.dentroCampanha) {
+      condicoes.push('Campanha Fundadores: preço promocional garantido por 12 meses. Após, migra para preço de tabela mediante aviso prévio de 60 dias.');
+      condicoes.push('Elegibilidade Fundadores: assinatura de contrato anual até 09/12/2026.');
+    }
+
+    condicoes.forEach(c => {
+      const linhas = doc.splitTextToSize('• ' + c, pageW - 30);
+      linhas.forEach(l => {
+        if (y > 275) { doc.addPage(); y = 20; }
+        doc.text(l, 15, y);
+        y += 4;
+      });
+    });
+
+    // Termos e Condições (contratuais)
+    if (y > 220) { doc.addPage(); y = 20; }
+    y += 6;
+    doc.setTextColor(10, 22, 40);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text('TERMOS E CONDIÇÕES', 15, y);
+    y += 5;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(74, 85, 104);
+
+    // Constantes de layout
+    const margemEsq = 15;
+    const margemDir = 15;
+    const larguraTexto = pageW - margemEsq - margemDir;
+    const bulletIndent = 3;
+    const larguraTextoBullet = larguraTexto - bulletIndent;
+
+    // Função auxiliar: renderiza texto com alinhamento à esquerda
+    // quebrando em página quando necessário
+    function renderTexto(texto, x, larguraMax) {
+      const linhas = doc.splitTextToSize(texto, larguraMax);
+      linhas.forEach(linha => {
+        if (y > 275) { doc.addPage(); y = 20; }
+        doc.text(linha, x, y);
+        y += 4;
+      });
+    }
+
+    // Referência ao contrato (com link clicável e destacado em linha própria)
+    const contratoUrl = 'https://soniaplatform.onsmart.ai/terms.html';
+    const introTexto = 'Esta proposta está relacionada ao "Contrato de Assinatura da Plataforma SON.IA", disponível em';
+    renderTexto(introTexto, margemEsq, larguraTexto);
+
+    // Link em linha própria destacado
+    doc.setTextColor(232, 93, 31);
+    doc.setFont('helvetica', 'bold');
+    if (y > 275) { doc.addPage(); y = 20; }
+    doc.textWithLink(contratoUrl, margemEsq, y, { url: contratoUrl });
+    y += 9; // espaço para uma linha em branco entre o link e a frase de aceite
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(74, 85, 104);
+
+    // Frase de aceite
+    const aceite = 'Ao aceitar esta proposta, o contrato é considerado como lido e acordado.';
+    renderTexto(aceite, margemEsq, larguraTexto);
+    y += 3;
+
+    const termos = [
+      'Não há reembolso de nossos serviços: todas as vendas são definitivas.',
+      'Os serviços dos Pacotes de Sucesso possuem garantia de meios, mas não de resultados. Não há compromisso com prazos específicos ou data de go-live, tampouco garantia de que o projeto será concluído dentro do número de horas inicialmente estimado e adquirido.',
+      'Todas as atividades realizadas no projeto serão descontadas das horas contratadas no Pacote de Sucesso.',
+      'Caso seja necessária qualquer personalização, será obrigatória a utilização do aplicativo SON.IA Studio ou da plataforma, além da assinatura dos serviços de manutenção para garantir atualizações e suporte a códigos adicionais.',
+      'O tempo dedicado pelos Analistas de Negócios e Desenvolvedores para realizar essas personalizações será deduzido das horas do Pacote de Sucesso.',
+      'Os serviços profissionais da SON.IA não incluem assistência, treinamento ou suporte para módulos desenvolvidos por terceiros. O suporte e a manutenção desses módulos são de responsabilidade exclusiva do respectivo desenvolvedor.',
+      'Recomenda-se fortemente que a adição de módulos de terceiros ocorra apenas na fase final da implementação, a fim de minimizar possíveis conflitos de configuração.',
+      'Para evitar riscos técnicos decorrentes de incompatibilidades com aplicativos de terceiros, a SON.IA não realizará desenvolvimentos personalizados nem criará módulos avançados além do que é possível dentro da SON.IA Studio caso um aplicativo de terceiro seja instalado.',
+      'O contrato entra em vigor a partir do momento em que for assinado e o pagamento for realizado. A cobrança da taxa de assinatura terá início na data de início do contrato, independentemente da data de go-live.',
+      'Qualquer imposto, sobretaxa ou dedução aplicável conforme legislação local, incluindo impostos retidos na fonte, será de responsabilidade exclusiva do cliente.',
+      'Condições de pagamento (Pacote de Sucesso): Pagamento imediato.'
+    ];
+
+    // Cada bullet: marcador na margem esquerda + texto com indentação
+    termos.forEach(t => {
+      if (y > 275) { doc.addPage(); y = 20; }
+      doc.text('•', margemEsq, y);
+      renderTexto(t, margemEsq + bulletIndent, larguraTextoBullet);
+      y += 1;
+    });
+
+    // Aceite - Bloco de assinaturas com dados institucionais
+    y += 8;
+    if (y > 240) { doc.addPage(); y = 30; }
+    doc.setTextColor(10, 22, 40);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text('DE ACORDO', 15, y);
+    y += 10;
+
+    // Lado esquerdo: CONTRATANTE (Cliente)
+    // Lado direito: CONTRATADA (Onsmart Digital Ltda)
+    const yInicio = y;
+
+    // === LADO ESQUERDO: CONTRATANTE ===
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(139, 133, 120);
+    doc.text('CONTRATANTE', 15, y);
+    y += 15; // Espaço para assinatura
+
+    doc.setDrawColor(139, 133, 120);
+    doc.setLineWidth(0.3);
+    doc.line(15, y, 90, y);
+    y += 4;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(10, 22, 40);
+    doc.text(cliente.contato || '_____________________', 15, y);
+    y += 4;
+    doc.setFontSize(7);
+    doc.setTextColor(139, 133, 120);
+    doc.text(cliente.empresa || 'Empresa', 15, y);
+    y += 3.5;
+    if (cliente.cnpj) {
+      doc.text(`CNPJ: ${formatarCNPJ(cliente.cnpj)}`, 15, y);
+      y += 3.5;
+    } else {
+      doc.text('CNPJ: _______________________', 15, y);
+      y += 3.5;
+    }
+    doc.text('Data: ____ / ____ / ________', 15, y);
+
+    // === LADO DIREITO: CONTRATADA (dados fixos Onsmart) ===
+    let yDir = yInicio;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(139, 133, 120);
+    doc.text('CONTRATADA', 115, yDir);
+    yDir += 15;
+
+    doc.line(115, yDir, 195, yDir);
+    yDir += 4;
+
+    // Nome do representante fica em branco (preenchimento manual)
+    // Mantém a mesma altura de linha do lado esquerdo (que tem o nome do contato)
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(10, 22, 40);
+    doc.text(' ', 115, yDir); // linha em branco para alinhar com o nome do contato do lado esquerdo
+    yDir += 4;
+
+    doc.setFontSize(7);
+    doc.setTextColor(139, 133, 120);
+    doc.text('On Smart Digital Ltda', 115, yDir);
+    yDir += 3.5;
+    doc.text('CNPJ: 20.955.046/0001-71', 115, yDir);
+    yDir += 3.5;
+    doc.text('Data: ____ / ____ / ________', 115, yDir);
+
+    // Ajustar y para o maior dos dois lados
+    y = Math.max(y, yDir) + 5;
+
+    // Rodapé
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= totalPages; i++) {
+      doc.setPage(i);
+      doc.setFontSize(7);
+      doc.setTextColor(139, 133, 120);
+      doc.text(`SON.IA · Onsmart.AI · Proposta ${propostaId} · Página ${i}/${totalPages}`, pageW / 2, pageH - 8, { align: 'center' });
+    }
+
+    // Nome do arquivo
+    const empresa = cliente.empresa.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30);
+    const nome = `Proposta_SONIA_${empresa}_${propostaId}.pdf`;
+    doc.save(nome);
+  }
+
+  // Limpar proposta
+  function limparProposta() {
+    if (!confirm("Limpar toda a proposta? Isso apaga o cliente, as seleções e gera um novo ID de proposta.")) return;
+    setCliente({ empresa: "", contato: "", email: "", cnpj: "" });
+    setSelecao({ communication_receptiva: null, communication_completa: null, process_automation: null, sales_addon: null });
+    setOverageSimulacao({ conversas_extras: 0, outbound_extras: 0, execucoes_extras: 0, leads_extras: 0 });
+    setPacoteSucesso(null);
+    setClienteNovo(true);
+    setErroSelecao(null);
+    setPropostaId(gerarPropostaId());
+  }
+
+  // Modo apresentação
+  if (modoApresentacao) {
+    return <ModoApresentacao proposta={proposta} cliente={cliente} comparativo={comparativo} onExit={() => setModoApresentacao(false)} />;
+  }
+
+  // ═══ RENDER PRINCIPAL ═══
+  return (
+    <div className="min-h-screen">
+      {/* Header */}
+      <header style={{ background: 'var(--ink)', color: 'white' }}>
+        <div className="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-8 accent-dot"></div>
+            <div>
+              <div className="brand-serif text-xl leading-none">SON.IA</div>
+              <div className="text-xs opacity-60 mt-1">Precificador de Propostas · Onsmart.AI</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <CampanhaBadge campanha={campanha} />
+            <button onClick={() => setShowHelp(!showHelp)} className="text-xs opacity-60 hover:opacity-100">
+              Ajuda
+            </button>
+            <span className="text-xs opacity-40 font-mono">v{APP_VERSION}</span>
+          </div>
+        </div>
+      </header>
+
+      {showHelp && <HelpPanel onClose={() => setShowHelp(false)} />}
+
+      <div className="max-w-[1400px] mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_500px] gap-6">
+
+        {/* ══════ COLUNA ESQUERDA ══════ */}
+        <div className="space-y-4">
+
+          {/* Vendedor */}
+          <section className="bg-white rounded-lg border divider p-5">
+            <h2 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'var(--slate)' }}>Vendedor <span className="text-red-500">*</span></h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <input
+                  type="text"
+                  placeholder="Nome do vendedor *"
+                  value={vendedor.nome}
+                  onChange={e => setVendedor({...vendedor, nome: e.target.value})}
+                  className={`w-full border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900 ${!validacoes.vendedorNomeValido && vendedor.nome ? 'field-error' : ''}`}
+                />
+                {vendedor.nome && !validacoes.vendedorNomeValido && (
+                  <div className="text-xs text-red-600 mt-1">Nome completo (min 3 caracteres)</div>
+                )}
+              </div>
+              <input
+                type="email"
+                placeholder="Email do vendedor (opcional)"
+                value={vendedor.email}
+                onChange={e => setVendedor({...vendedor, email: e.target.value})}
+                className="border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900"
+              />
+            </div>
+          </section>
+
+          {/* Cliente */}
+          <section className="bg-white rounded-lg border divider p-5">
+            <h2 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'var(--slate)' }}>Cliente <span className="text-red-500">*</span></h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <input
+                  type="text"
+                  placeholder="Empresa *"
+                  value={cliente.empresa}
+                  onChange={e => setCliente({...cliente, empresa: e.target.value})}
+                  className={`w-full border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900 ${!validacoes.clienteEmpresaValida && cliente.empresa ? 'field-error' : ''}`}
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  placeholder="CNPJ (opcional)"
+                  value={formatarCNPJ(cliente.cnpj)}
+                  onChange={e => setCliente({...cliente, cnpj: e.target.value.replace(/\D/g, '')})}
+                  maxLength={18}
+                  className={`w-full border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900 font-mono ${cliente.cnpj && !validacoes.cnpjValido ? 'field-warn' : ''}`}
+                />
+                {cliente.cnpj && !validacoes.cnpjValido && (
+                  <div className="text-xs mt-1" style={{ color: 'var(--warn)' }}>
+                    {validacoes.cnpjMotivo === "tamanho" ? "CNPJ incompleto" : "CNPJ inválido"}
+                  </div>
+                )}
+              </div>
+              <input
+                type="text"
+                placeholder="Nome do contato *"
+                value={cliente.contato}
+                onChange={e => setCliente({...cliente, contato: e.target.value})}
+                className={`w-full border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900 ${!validacoes.clienteContatoValido && cliente.contato ? 'field-error' : ''}`}
+              />
+              <div>
+                <input
+                  type="email"
+                  placeholder="Email do contato (opcional)"
+                  value={cliente.email}
+                  onChange={e => setCliente({...cliente, email: e.target.value})}
+                  className={`w-full border divider px-3 py-2 rounded text-sm focus:outline-none focus:border-slate-900 ${cliente.email && !validacoes.emailValido ? 'field-error' : ''}`}
+                />
+                {cliente.email && !validacoes.emailValido && (
+                  <div className="text-xs text-red-600 mt-1">Email inválido</div>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* Config planos */}
+          <section className="bg-white rounded-lg border divider p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--slate)' }}>Configuração dos Planos</h2>
+              <div className="flex items-center gap-1 text-xs bg-slate-100 rounded p-0.5">
+                <button
+                  onClick={() => setModalidade("mensal")}
+                  className={`px-3 py-1 rounded transition ${modalidade === "mensal" ? "bg-white shadow font-semibold" : "text-slate-500"}`}
+                >Mensal</button>
+                <button
+                  onClick={() => setModalidade("anual")}
+                  className={`px-3 py-1 rounded transition ${modalidade === "anual" ? "bg-white shadow font-semibold" : "text-slate-500"}`}
+                >Anual (17% off)</button>
+              </div>
+            </div>
+
+            {/* Toggle Fundadores (só se campanha ativa) */}
+            {campanha.ativo && (
+              <div className="mb-4 flex items-center gap-3 p-3 rounded" style={{ background: 'var(--accent-soft)' }}>
+                <input
+                  type="checkbox"
+                  id="fundadores"
+                  checked={aplicarFundadores}
+                  onChange={e => setAplicarFundadores(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                <label htmlFor="fundadores" className="text-xs cursor-pointer flex-1">
+                  <span className="font-semibold" style={{ color: 'var(--accent)' }}>Aplicar Campanha Fundadores</span>
+                  <span className="text-slate-600 ml-1">· desconto por 12 meses · requer contrato anual</span>
+                </label>
+              </div>
+            )}
+
+            {!campanha.ativo && campanha.status === "antes" && (
+              <div className="mb-4 p-3 rounded text-xs" style={{ background: 'rgba(201, 123, 26, 0.1)', color: 'var(--warn)' }}>
+                <strong>Campanha Fundadores começa em {campanha.dias} dias</strong> (10/09/2026). Até lá, propostas usam preços de tabela.
+              </div>
+            )}
+
+            {!campanha.ativo && campanha.status === "depois" && (
+              <div className="mb-4 p-3 rounded text-xs bg-slate-100 text-slate-600">
+                <strong>Campanha Fundadores encerrada em 09/12/2026.</strong> Bundle discount (10% em 2+ linhas) está ativo para clientes fora da campanha.
+              </div>
+            )}
+
+            {erroSelecao && (
+              <div className="mb-4 p-3 rounded text-xs flex items-start gap-2" style={{ background: 'rgba(196, 60, 60, 0.1)', color: 'var(--error)' }}>
+                <span>⚠</span>
+                <span>{erroSelecao}</span>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <LinhaSelector
+                linhaKey="communication_receptiva"
+                linha={CATALOGO.communication_receptiva}
+                selecionado={selecao.communication_receptiva}
+                onSelect={t => selecionarLinha("communication_receptiva", t)}
+                fundadoresAtivo={proposta.dentroCampanha}
+                desabilitado={selecao.communication_completa !== null}
+                razaoDesabilitado="Cliente já tem Completa (que inclui Receptiva)"
+              />
+              <LinhaSelector
+                linhaKey="communication_completa"
+                linha={CATALOGO.communication_completa}
+                selecionado={selecao.communication_completa}
+                onSelect={t => selecionarLinha("communication_completa", t)}
+                fundadoresAtivo={proposta.dentroCampanha}
+                desabilitado={selecao.communication_receptiva !== null}
+                razaoDesabilitado="Cliente já tem Receptiva. Remova para escolher Completa"
+              />
+              <LinhaSelector
+                linhaKey="process_automation"
+                linha={CATALOGO.process_automation}
+                selecionado={selecao.process_automation}
+                onSelect={t => selecionarLinha("process_automation", t)}
+                fundadoresAtivo={proposta.dentroCampanha}
+              />
+              <LinhaSelector
+                linhaKey="sales_addon"
+                linha={CATALOGO.sales_addon}
+                selecionado={selecao.sales_addon}
+                onSelect={t => selecionarLinha("sales_addon", t)}
+                fundadoresAtivo={proposta.dentroCampanha}
+                desabilitado={!salesHabilitado}
+                razaoDesabilitado="Requer Communication Completa Performance ou Enterprise"
+              />
+            </div>
+          </section>
+
+          {/* Simulador Overage */}
+          {proposta.linhas.length > 0 && (
+            <section className="bg-white rounded-lg border divider p-5">
+              <div className="flex items-center justify-between mb-3">
+                <div>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--slate)' }}>Simulação de Overage</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">Estimativa se cliente ultrapassar franquia contratada</p>
+                </div>
+                <button
+                  onClick={() => setOverageSimulacao({ conversas_extras: 0, outbound_extras: 0, execucoes_extras: 0, leads_extras: 0 })}
+                  className="text-xs text-slate-400 hover:text-slate-600"
+                >Zerar</button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {proposta.franquiasTotais.conversas > 0 && (
+                  <OverageInput
+                    label="Conversas extras/mês"
+                    valor={overageSimulacao.conversas_extras}
+                    preco={OVERAGE.conversa}
+                    unidade="/conversa"
+                    franquia={proposta.franquiasTotais.conversas}
+                    onChange={v => setOverageSimulacao({...overageSimulacao, conversas_extras: v})}
+                  />
+                )}
+                {proposta.franquiasTotais.outbound > 0 && (
+                  <OverageInput
+                    label="Mensagens outbound extras/mês"
+                    valor={overageSimulacao.outbound_extras}
+                    preco={OVERAGE.outbound_msg}
+                    unidade="/msg"
+                    franquia={proposta.franquiasTotais.outbound}
+                    onChange={v => setOverageSimulacao({...overageSimulacao, outbound_extras: v})}
+                  />
+                )}
+                {proposta.franquiasTotais.execucoes > 0 && (
+                  <OverageInput
+                    label="Execuções Process extras/mês"
+                    valor={overageSimulacao.execucoes_extras}
+                    preco={OVERAGE.execucao}
+                    unidade="/execução"
+                    franquia={proposta.franquiasTotais.execucoes}
+                    onChange={v => setOverageSimulacao({...overageSimulacao, execucoes_extras: v})}
+                  />
+                )}
+                {proposta.franquiasTotais.leads > 0 && (
+                  <OverageInput
+                    label="Leads Sales extras/mês"
+                    valor={overageSimulacao.leads_extras}
+                    preco={OVERAGE.lead}
+                    unidade="/lead"
+                    franquia={proposta.franquiasTotais.leads}
+                    onChange={v => setOverageSimulacao({...overageSimulacao, leads_extras: v})}
+                  />
+                )}
+              </div>
+
+              {proposta.overageValor > 0 && (
+                <div className="mt-3 flex items-center justify-between p-3 rounded" style={{ background: 'var(--accent-soft)' }}>
+                  <span className="text-sm text-slate-700">Overage total estimado/mês:</span>
+                  <span className="font-mono font-semibold" style={{ color: 'var(--accent)' }}>{formatBRL(proposta.overageValor)}</span>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Serviços de Implantação - Pacote de Sucesso */}
+          <section className="rounded-lg border-2 p-5" style={{ background: '#0A1628', borderColor: '#0A1628', color: 'white' }}>
+            <div className="flex items-center justify-between mb-1">
+              <div>
+                <div className="text-xs uppercase tracking-wider opacity-60">Serviços · Serviços de Implantação</div>
+                <h2 className="text-lg font-bold mt-0.5">Pacote de Sucesso SON.IA</h2>
+              </div>
+              {pacoteSucesso && (
+                <button
+                  onClick={() => setPacoteSucesso(null)}
+                  className="text-xs opacity-60 hover:opacity-100"
+                >✕ Remover</button>
+              )}
+            </div>
+            <p className="text-xs opacity-70 mb-3">Até 98% de taxa de sucesso de implementação, vs 65% sem o pacote de sucesso (por conta própria).</p>
+
+            <div className="mb-3 flex items-center gap-2 p-2 rounded" style={{ background: 'rgba(255,255,255,0.1)' }}>
+              <input
+                type="checkbox"
+                id="cliente-novo"
+                checked={clienteNovo}
+                onChange={e => setClienteNovo(e.target.checked)}
+                className="w-4 h-4"
+              />
+              <label htmlFor="cliente-novo" className="text-xs cursor-pointer flex-1">
+                <span className="font-semibold" style={{ color: 'var(--accent)' }}>Cliente novo</span>
+                <span className="opacity-70 ml-1">· aplica 15% de desconto no Pacote (marcado por padrão)</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+              {Object.entries(PACOTES_SUCESSO).map(([key, p]) => {
+                const isSelected = pacoteSucesso === key;
+                const precoFinal = clienteNovo ? p.precoTabela * (1 - DESCONTO_CLIENTE_NOVO) : p.precoTabela;
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setPacoteSucesso(isSelected ? null : key)}
+                    className="pacote-btn text-left p-3 rounded transition"
+                    style={{
+                      background: isSelected ? 'var(--accent)' : 'rgba(255,255,255,0.08)',
+                      border: isSelected ? '2px solid var(--accent)' : '2px solid transparent'
+                    }}
+                  >
+                    <div className="text-xs font-bold uppercase tracking-wider">{p.nome}</div>
+                    <div className="text-xs opacity-70 mt-0.5">{p.horas}h</div>
+                    <div className="price-num text-sm font-bold mt-2">{formatBRL(precoFinal)}</div>
+                    {clienteNovo && (
+                      <div className="text-xs opacity-60 line-through price-num">{formatBRL(p.precoTabela)}</div>
+                    )}
+                    <div className="text-xs opacity-70 mt-2 leading-tight">{p.recomendadoPara}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {pacoteSucesso && (
+              <div className="mt-4 p-3 rounded" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                <div className="text-xs uppercase tracking-wider opacity-60 mb-2">Inclusos no {PACOTES_SUCESSO[pacoteSucesso].nome}</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-1 text-xs">
+                  {Object.entries(PACOTES_SUCESSO[pacoteSucesso].recursos).map(([k, v]) => (
+                    <div key={k} className="flex items-start gap-1.5">
+                      <span style={{ color: v ? 'var(--accent)' : 'rgba(255,255,255,0.3)' }}>
+                        {v ? '✓' : '—'}
+                      </span>
+                      <span className={v ? '' : 'opacity-30'}>{RECURSOS_LABELS[k]}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 pt-2 text-xs opacity-60 border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+                  Cobrança única · Pagamento imediato
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* ══════ COLUNA DIREITA ══════ */}
+        <div className="lg:sticky lg:top-6 lg:h-fit space-y-3">
+          <PreviewProposta proposta={proposta} cliente={cliente} comparativo={comparativo} campanha={campanha} />
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => setModoApresentacao(true)}
+              disabled={proposta.linhas.length === 0 && !proposta.pacoteInfo}
+              className="py-2.5 rounded-lg text-sm border-2 font-semibold transition disabled:opacity-30 disabled:cursor-not-allowed hover:bg-slate-50"
+              style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }}
+            >
+              🖥 Apresentar
+            </button>
+            <button
+              onClick={gerarPDF}
+              disabled={!podeGerarPDF}
+              className="py-2.5 rounded-lg text-sm font-semibold text-white transition disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{ background: 'var(--accent)' }}
+            >
+              📄 Gerar PDF
+            </button>
+          </div>
+
+          {!podeGerarPDF && (proposta.linhas.length > 0 || proposta.pacoteInfo) && (
+            <div className="text-xs p-3 rounded" style={{ background: 'rgba(196, 60, 60, 0.08)', color: 'var(--error)' }}>
+              <strong>Para gerar PDF, preencha:</strong>
+              <ul className="mt-1 space-y-0.5">
+                {!validacoes.vendedorNomeValido && <li>• Nome do vendedor</li>}
+                {!validacoes.clienteEmpresaValida && <li>• Empresa do cliente</li>}
+                {!validacoes.clienteContatoValido && <li>• Nome do contato</li>}
+              </ul>
+            </div>
+          )}
+
+          <button onClick={limparProposta} className="w-full py-2 rounded text-xs text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition">
+            Limpar proposta
+          </button>
+
+          <div className="text-center pt-3 text-xs text-slate-400">
+            {storageOk ? (
+              <div className="flex items-center justify-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                <span>Salvamento automático ativo</span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center gap-2 p-2 rounded" style={{ background: 'rgba(196, 60, 60, 0.08)', color: 'var(--error)' }}>
+                <div className="w-1.5 h-1.5 rounded-full bg-red-500"></div>
+                <span><strong>Salvamento indisponível</strong> · trabalho será perdido ao fechar aba</span>
+              </div>
+            )}
+            <div className="mt-2 font-mono text-slate-500">Proposta: {propostaId}</div>
+            <div className="mt-1">Última atualização de tabela: {APP_LAST_UPDATE}</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Preview da Proposta
+// ═══════════════════════════════════════════════════════════════════════
+function PreviewProposta({ proposta, cliente, comparativo, campanha }) {
+  return (
+    <div className="bg-white rounded-lg border-2 shadow-sm overflow-hidden" style={{ borderColor: 'var(--ink)' }}>
+      <div className="p-4 border-b divider" style={{ background: 'var(--ink)', color: 'white' }}>
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-xs opacity-60 uppercase tracking-wider">Preview</div>
+            <div className="brand-serif text-lg mt-0.5 truncate max-w-[280px]">{cliente.empresa || "Cliente novo"}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-xs opacity-60">{new Date().toLocaleDateString('pt-BR')}</div>
+            <div className="text-xs opacity-60 mt-0.5 capitalize">{proposta.modalidade}</div>
+          </div>
+        </div>
+        {proposta.dentroCampanha && proposta.linhas.length > 0 && (
+          <div className="mt-2 text-xs flex items-center gap-2" style={{ color: 'var(--accent)' }}>
+            <div className="w-1.5 h-1.5 rounded-full accent-dot"></div>
+            <span>Fundadores aplicado</span>
+          </div>
+        )}
+        {proposta.pacoteInfo && (
+          <div className="mt-1 text-xs flex items-center gap-2 opacity-80">
+            <div className="w-1.5 h-1.5 rounded-full bg-white"></div>
+            <span>Pacote {proposta.pacoteInfo.nome} incluso</span>
+          </div>
+        )}
+      </div>
+
+      <div className="p-4 space-y-3 max-h-[550px] overflow-y-auto preview-scroll">
+        {proposta.linhas.length === 0 && !proposta.pacoteInfo && (
+          <div className="text-center py-8 text-slate-400">
+            <div className="text-3xl mb-2">📋</div>
+            <div className="text-sm">Configure os planos ao lado</div>
+          </div>
+        )}
+
+        {proposta.linhas.map((l, idx) => {
+          const nomeCompleto = l.subtitulo ? `${l.nome} · ${l.subtitulo}` : l.nome;
+          return (
+            <div key={idx} className="pb-3 border-b divider last:border-b-0">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs uppercase tracking-wider text-slate-400 truncate">{nomeCompleto}</div>
+                  <div className="text-sm font-semibold mt-0.5">{l.tierNome}</div>
+                  <div className="text-xs text-slate-500 mt-1">{l.franquiaLabel}</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="price-num text-lg font-semibold" style={{ color: 'var(--ink)' }}>
+                    {formatBRL(l.precoFinal)}
+                  </div>
+                  {l.valorDesconto > 0 && (
+                    <div className="text-xs text-slate-400 line-through price-num">{formatBRL(l.precoTabela)}</div>
+                  )}
+                  <div className="text-xs text-slate-500">/mês</div>
+                </div>
+              </div>
+              {l.descontoAplicado !== "Nenhum" && (
+                <div className="mt-1.5 text-xs inline-block px-2 py-0.5 rounded" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+                  {l.descontoAplicado} · −{formatBRL(l.valorDesconto)}
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        {proposta.pacoteInfo && (
+          <div className="pb-3 border-b divider">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex-1 min-w-0">
+                <div className="text-xs uppercase tracking-wider text-slate-400">Serviços de Implantação</div>
+                <div className="text-sm font-semibold mt-0.5">Pacote {proposta.pacoteInfo.nome} · {proposta.pacoteInfo.horas}h</div>
+                <div className="text-xs text-slate-500 mt-1">{proposta.pacoteInfo.recomendadoPara}</div>
+              </div>
+              <div className="text-right shrink-0">
+                <div className="price-num text-lg font-semibold" style={{ color: 'var(--ink)' }}>
+                  {formatBRL(proposta.pacoteInfo.precoFinal)}
+                </div>
+                {proposta.pacoteInfo.descontoValor > 0 && (
+                  <div className="text-xs text-slate-400 line-through price-num">{formatBRL(proposta.pacoteInfo.precoTabela)}</div>
+                )}
+                <div className="text-xs text-slate-500">one-time</div>
+              </div>
+            </div>
+            {proposta.pacoteInfo.descontoValor > 0 && (
+              <div className="mt-1.5 text-xs inline-block px-2 py-0.5 rounded" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+                Cliente novo · −{formatBRL(proposta.pacoteInfo.descontoValor)}
+              </div>
+            )}
+          </div>
+        )}
+
+        {(proposta.linhas.length > 0 || proposta.pacoteInfo) && (
+          <>
+            <div className="pt-2 space-y-1.5">
+              {proposta.linhas.length > 0 && (
+                <>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-600">Mensalidade ({proposta.modalidade})</span>
+                    <span className="price-num font-semibold">{formatBRL(proposta.mensalidadeFinal)}</span>
+                  </div>
+                  {proposta.modalidade === "anual" && (
+                    <div className="flex justify-between text-xs text-slate-500 -mt-1">
+                      <span>17% off anual</span>
+                      <span>−{formatBRL(proposta.descontoAnualValor)}</span>
+                    </div>
+                  )}
+                </>
+              )}
+              {proposta.linhas.length > 0 && (
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-600">Setup (único)</span>
+                  <span className="price-num font-semibold">{formatBRL(proposta.subtotalSetup)}</span>
+                </div>
+              )}
+              {proposta.pacoteInfo && (
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-600">Pacote de Sucesso {proposta.pacoteInfo.nome}</span>
+                  <span className="price-num font-semibold">{formatBRL(proposta.pacoteValor)}</span>
+                </div>
+              )}
+              {proposta.overageValor > 0 && (
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-500 italic">+ Overage estimado/mês</span>
+                  <span className="price-num text-slate-500 italic">{formatBRL(proposta.overageValor)}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="p-4 rounded-lg" style={{ background: 'var(--ink)', color: 'white' }}>
+              <div className="text-xs uppercase tracking-wider opacity-60">Investimento 1º ano</div>
+              <div className="price-num text-3xl font-bold mt-1" style={{ color: 'var(--accent)' }}>
+                {formatBRL(proposta.investimentoAno1Base)}
+              </div>
+              <div className="text-xs opacity-60 mt-1">
+                Setup + 12× mensalidade
+                {proposta.pacoteInfo && ' + Pacote de Sucesso'}
+              </div>
+              {proposta.overageValor > 0 && (
+                <div className="mt-3 pt-3 border-t" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <div className="text-xs opacity-60 italic">Cenário com overage projetado (12x):</div>
+                  <div className="price-num text-lg font-semibold mt-0.5 opacity-90">
+                    {formatBRL(proposta.investimentoAno1ComOverage)}
+                  </div>
+                  <div className="text-xs opacity-50 mt-0.5 italic">Valor de referência · overage é variável</div>
+                </div>
+              )}
+            </div>
+
+            {proposta.dentroCampanha && comparativo && comparativo.economia12m > 0 && (
+              <div className="p-3 rounded border divider" style={{ background: 'rgba(45, 122, 79, 0.05)' }}>
+                <div className="text-xs text-slate-500 mb-1">Sem Fundadores seria:</div>
+                <div className="flex justify-between items-baseline">
+                  <span className="price-num line-through text-slate-400 text-sm">{formatBRL(comparativo.semFundadoresAno1)}</span>
+                  <span className="text-xs font-semibold" style={{ color: 'var(--success)' }}>
+                    Economia {formatBRL(comparativo.economia12m)}
+                  </span>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Seletor de linha
+// ═══════════════════════════════════════════════════════════════════════
+function LinhaSelector({ linhaKey, linha, selecionado, onSelect, fundadoresAtivo, desabilitado, razaoDesabilitado }) {
+  return (
+    <div className={`border divider rounded-lg p-4 ${desabilitado ? 'opacity-40' : ''}`}>
+      <div className="flex items-start justify-between mb-3">
+        <div className="flex-1">
+          <div className="text-sm font-semibold">
+            {linha.nome}
+            {linha.subtitulo && <span className="text-slate-500 font-normal"> · {linha.subtitulo}</span>}
+            {linha.isAddon && <span className="ml-2 text-xs px-1.5 py-0.5 rounded" style={{ background: 'var(--paper-warm)', color: 'var(--slate)' }}>Add-on</span>}
+          </div>
+          <div className="text-xs text-slate-500 mt-0.5">{linha.descricao}</div>
+        </div>
+        {selecionado && (
+          <button
+            onClick={() => onSelect(null)}
+            className="text-xs text-slate-400 hover:text-slate-700 shrink-0 ml-2"
+          >✕ Remover</button>
+        )}
+      </div>
+
+      {desabilitado && (
+        <div className="text-xs mb-3 p-2 rounded bg-slate-50 text-slate-500 flex items-start gap-1.5">
+          <span>ℹ</span><span>{razaoDesabilitado}</span>
+        </div>
+      )}
+
+      <div className="tier-grid grid gap-2">
+        {Object.entries(linha.tiers).map(([tierKey, tier]) => {
+          const isSelected = selecionado === tierKey;
+          const precoMostrar = fundadoresAtivo ? tier.precoFundadores : tier.precoTabela;
+          const percentOff = fundadoresAtivo && tier.precoTabela !== tier.precoFundadores
+            ? Math.round((1 - tier.precoFundadores / tier.precoTabela) * 100)
+            : 0;
+          return (
+            <button
+              key={tierKey}
+              disabled={desabilitado}
+              onClick={() => onSelect(isSelected ? null : tierKey)}
+              className={`tier-card tier-btn border divider rounded p-2 text-left ${isSelected ? 'active' : ''} ${desabilitado ? 'disabled' : ''}`}
+            >
+              {percentOff > 0 && !isSelected && <span className="promo-badge">−{percentOff}%</span>}
+              <div className="text-xs font-semibold uppercase tracking-wider">{tier.nome}</div>
+              <div className="price-num text-sm font-bold mt-1">{formatBRL(precoMostrar)}</div>
+              {fundadoresAtivo && tier.precoTabela !== tier.precoFundadores && (
+                <div className={`text-xs mt-0.5 ${isSelected ? 'opacity-60' : 'text-slate-400'} price-num line-through`}>
+                  {formatBRL(tier.precoTabela)}
+                </div>
+              )}
+              <div className={`text-xs mt-1 ${isSelected ? 'opacity-70' : 'text-slate-500'}`}>{tier.franquiaLabel}</div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Overage Input
+// ═══════════════════════════════════════════════════════════════════════
+function OverageInput({ label, valor, preco, unidade, franquia, onChange }) {
+  return (
+    <div>
+      <label className="text-xs text-slate-600 block mb-1 font-medium">{label}</label>
+      <div className="text-xs text-slate-400 mb-1">Franquia contratada: {formatNum(franquia)}</div>
+      <div className="flex items-center gap-2">
+        <input
+          type="number"
+          min="0"
+          value={valor}
+          onChange={e => onChange(Math.max(0, parseInt(e.target.value) || 0))}
+          className="border divider px-2 py-1.5 rounded text-sm w-24 focus:outline-none focus:border-slate-900 font-mono"
+        />
+        <span className="text-xs text-slate-400 price-num">× {formatBRLDec(preco)}{unidade}</span>
+      </div>
+      {valor > 0 && (
+        <div className="text-xs mt-1 price-num" style={{ color: 'var(--accent)' }}>
+          = {formatBRL(valor * preco)}/mês
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Badge de status da campanha
+// ═══════════════════════════════════════════════════════════════════════
+function CampanhaBadge({ campanha }) {
+  const styles = {
+    antes: { bg: 'rgba(201, 123, 26, 0.2)', color: '#F6C778', dot: '#F6C778' },
+    ativa: { bg: 'var(--accent)', color: 'white', dot: 'white' },
+    depois: { bg: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)', dot: 'rgba(255,255,255,0.5)' }
+  };
+  const s = styles[campanha.status];
+  return (
+    <div className="hidden md:flex items-center gap-2 text-xs px-3 py-1.5 rounded-full" style={{ background: s.bg, color: s.color }}>
+      <div className={`w-1.5 h-1.5 rounded-full ${campanha.ativo ? 'animate-pulse' : ''}`} style={{ background: s.dot }}></div>
+      FUNDADORES · {campanha.label}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Painel de Ajuda
+// ═══════════════════════════════════════════════════════════════════════
+function HelpPanel({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.5)' }} onClick={onClose}>
+      <div className="bg-white rounded-lg max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="brand-serif text-xl">Como usar</h2>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">✕</button>
+        </div>
+        <div className="space-y-4 text-sm text-slate-700">
+          <div>
+            <h3 className="font-semibold mb-1">Passo a passo</h3>
+            <ol className="list-decimal list-inside space-y-1 text-slate-600">
+              <li>Preencha seu nome (vendedor) — obrigatório para gerar PDF</li>
+              <li>Preencha dados do cliente (empresa e contato são obrigatórios)</li>
+              <li>Escolha a modalidade: Mensal ou Anual (17% off)</li>
+              <li>Selecione os planos clicando nos tiers</li>
+              <li>Se necessário, simule overage (consumo extra)</li>
+              <li>Clique em "Gerar PDF" para baixar a proposta</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-1">Regras importantes</h3>
+            <ul className="list-disc list-inside space-y-1 text-slate-600">
+              <li><strong>Receptiva e Completa:</strong> só uma delas por cliente (Completa já inclui Receptiva)</li>
+              <li><strong>Módulo Sales:</strong> só pode ser vendido se cliente tiver Communication Completa Performance ou Enterprise (Receptiva não habilita Sales)</li>
+              <li><strong>Pacote de Sucesso:</strong> serviço de implantação com cobrança única (one-time). Cliente escolhe 1 pacote entre Inicial/Básico/Padrão/Personalizado/Pro. 15% off automático para clientes novos. Pagamento imediato.</li>
+              <li><strong>Fundadores:</strong> válido apenas de 10/09/2026 a 09/12/2026. Requer contrato anual (a modalidade Mensal é bloqueada automaticamente quando Fundadores é ativado)</li>
+              <li><strong>Bundle 10%:</strong> aplica-se em 2+ linhas standalone. Durante Fundadores, aplica-se o maior desconto por linha (geralmente Fundadores). Após dezembro/2026, Bundle vira exclusivo</li>
+              <li><strong>Setup Fee:</strong> cobrado à parte, sem desconto</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-1">Modo Apresentação</h3>
+            <p className="text-slate-600">Botão "Apresentar" abre a proposta em tela cheia para mostrar ao cliente em reuniões. Sem sidebar, sem edição.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-1">Salvamento automático</h3>
+            <p className="text-slate-600">Tudo o que você preenche fica salvo no navegador. Se fechar a aba por engano, ao reabrir a proposta continua de onde parou.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Componente: Modo Apresentação (tela cheia para cliente)
+// ═══════════════════════════════════════════════════════════════════════
+function ModoApresentacao({ proposta, cliente, comparativo, onExit }) {
+  return (
+    <div id="presentation-mode" className="min-h-screen" style={{ background: 'var(--paper)' }}>
+      <div className="max-w-3xl mx-auto px-8 py-12">
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-10 accent-dot"></div>
+            <div>
+              <div className="brand-serif text-2xl">SON.IA</div>
+              <div className="text-xs text-slate-500 mt-0.5">Proposta Comercial · Onsmart.AI</div>
+            </div>
+          </div>
+          <button onClick={onExit} className="text-sm text-slate-500 hover:text-slate-800">
+            ← Voltar
+          </button>
+        </div>
+
+        <div className="mb-8 pb-6 border-b divider">
+          <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">Preparado para</div>
+          <div className="brand-serif text-3xl">{cliente.empresa || "Cliente"}</div>
+          {cliente.contato && <div className="text-slate-600 mt-1">{cliente.contato}</div>}
+          <div className="text-xs text-slate-500 mt-2">{new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+        </div>
+
+        {proposta.dentroCampanha && (
+          <div className="mb-6 p-4 rounded-lg" style={{ background: 'var(--accent)', color: 'white' }}>
+            <div className="text-xs uppercase tracking-wider opacity-80">Campanha</div>
+            <div className="text-lg font-semibold mt-1">Fundadores SON.IA</div>
+            <div className="text-sm opacity-80 mt-1">Preço promocional garantido por 12 meses</div>
+          </div>
+        )}
+
+        <div className="space-y-4 mb-8">
+          {proposta.linhas.map((l, idx) => {
+            const nomeCompleto = l.subtitulo ? `${l.nome} · ${l.subtitulo}` : l.nome;
+            return (
+              <div key={idx} className="bg-white rounded-lg border divider p-5">
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <div className="text-xs uppercase tracking-wider text-slate-400">{nomeCompleto}</div>
+                    <div className="text-xl font-semibold mt-1">{l.tierNome}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="price-num text-2xl font-bold" style={{ color: 'var(--ink)' }}>{formatBRL(l.precoFinal)}</div>
+                    {l.valorDesconto > 0 && (
+                      <div className="text-sm text-slate-400 line-through price-num">{formatBRL(l.precoTabela)}</div>
+                    )}
+                    <div className="text-xs text-slate-500">por mês</div>
+                  </div>
+                </div>
+                <div className="text-sm text-slate-600 mb-3">Franquia: {l.franquiaLabel}</div>
+                <div className="grid grid-cols-2 gap-2 text-sm text-slate-700">
+                  {l.recursos.slice(0, 4).map((r, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span style={{ color: 'var(--accent)' }}>•</span>
+                      <span>{r}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
+          {proposta.pacoteInfo && (
+            <div className="bg-white rounded-lg border-2 p-5" style={{ borderColor: 'var(--ink)' }}>
+              <div className="flex items-start justify-between mb-3">
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-slate-400">Serviços de Implantação</div>
+                  <div className="text-xl font-semibold mt-1">Pacote de Sucesso {proposta.pacoteInfo.nome} · {proposta.pacoteInfo.horas}h</div>
+                </div>
+                <div className="text-right">
+                  <div className="price-num text-2xl font-bold" style={{ color: 'var(--ink)' }}>{formatBRL(proposta.pacoteInfo.precoFinal)}</div>
+                  {proposta.pacoteInfo.descontoValor > 0 && (
+                    <div className="text-sm text-slate-400 line-through price-num">{formatBRL(proposta.pacoteInfo.precoTabela)}</div>
+                  )}
+                  <div className="text-xs text-slate-500">pagamento único</div>
+                </div>
+              </div>
+              <div className="text-sm text-slate-600 mb-3">Recomendado para: {proposta.pacoteInfo.recomendadoPara}</div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-sm text-slate-700">
+                {Object.entries(proposta.pacoteInfo.recursos).map(([k, v]) => v && (
+                  <div key={k} className="flex items-start gap-2">
+                    <span style={{ color: 'var(--accent)' }}>✓</span>
+                    <span>{RECURSOS_LABELS[k]}</span>
+                  </div>
+                ))}
+              </div>
+              {proposta.pacoteInfo.descontoValor > 0 && (
+                <div className="mt-3 pt-3 border-t divider text-xs" style={{ color: 'var(--accent)' }}>
+                  Desconto Cliente Novo aplicado: −{formatBRL(proposta.pacoteInfo.descontoValor)}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="p-6 rounded-lg" style={{ background: 'var(--ink)', color: 'white' }}>
+          <div className="text-xs uppercase tracking-wider opacity-60 mb-2">Investimento primeiro ano</div>
+          <div className="price-num text-5xl font-bold" style={{ color: 'var(--accent)' }}>
+            {formatBRL(proposta.investimentoAno1Base)}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-4 text-sm">
+            {proposta.linhas.length > 0 && (
+              <>
+                <div>
+                  <div className="opacity-60">Mensalidade ({proposta.modalidade})</div>
+                  <div className="price-num font-semibold">{formatBRL(proposta.mensalidadeFinal)}</div>
+                </div>
+                <div>
+                  <div className="opacity-60">Setup (único)</div>
+                  <div className="price-num font-semibold">{formatBRL(proposta.subtotalSetup)}</div>
+                </div>
+              </>
+            )}
+            {proposta.pacoteInfo && (
+              <div>
+                <div className="opacity-60">Pacote de Sucesso</div>
+                <div className="price-num font-semibold">{formatBRL(proposta.pacoteValor)}</div>
+              </div>
+            )}
+          </div>
+          {proposta.overageValor > 0 && (
+            <div className="mt-4 pt-4 border-t border-white/20">
+              <div className="text-xs opacity-60 italic">Cenário estimado com overage projetado (12x):</div>
+              <div className="price-num text-2xl font-semibold mt-1 opacity-90">
+                {formatBRL(proposta.investimentoAno1ComOverage)}
+              </div>
+              <div className="text-xs opacity-50 mt-1 italic">Valor de referência · overage depende de uso real</div>
+            </div>
+          )}
+          {proposta.dentroCampanha && comparativo && comparativo.economia12m > 0 && (
+            <div className="mt-4 pt-4 border-t border-white/20 flex items-center justify-between">
+              <span className="text-sm opacity-80">Economia com Campanha Fundadores:</span>
+              <span className="price-num font-bold" style={{ color: 'var(--accent)' }}>{formatBRL(comparativo.economia12m)}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
